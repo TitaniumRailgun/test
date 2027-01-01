@@ -17,7 +17,7 @@ fedora)
     dnf copr enable --assumeyes lihaohong/yazi
     sudo dnf install --assumeyes neovim tmux yazi
     ;;
-ubuntu)
+ubuntu | debian)
     #yazi installation setup yanked straight from the yazi website
     curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg | sudo tee /usr/share/keyrings/yazi-keyring.gpg >/dev/null
     echo 'deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg] https://yazi-rs.github.io/builds/ stable main' | sudo tee /etc/apt/sources.list.d/yazi.list >/dev/null
