@@ -27,9 +27,9 @@ ubuntu | debian)
 esac
 
 #checking whether or not nvim folder in config exists
-if [[! -e $SUDO_HOME/.config/nvim/]]; then
-    mkdir $SUDO_HOME/.config/nvim/
-    mkdir --parent $HOME/.config/nvim
+if [[! -e $SUDO_HOME/.config/nvim/ ]]; then
+    mkdir -p $SUDO_HOME/.config/nvim/
+    mkdir -p $HOME/.config/nvim
 fi
 
 touch $SUDO_HOME/.config/nvim/init.lua
