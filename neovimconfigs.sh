@@ -25,3 +25,8 @@ ubuntu | debian)
     sudo apt-get install -y yazi neovim tmux
     ;;
 esac
+
+tmux new-session \; \
+    split-window -h\; \
+    split-window -v \; \
+    send-keys "journalctl -f"\;attach
