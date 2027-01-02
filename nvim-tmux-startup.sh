@@ -27,13 +27,13 @@ ubuntu | debian)
 esac
 
 #checking whether or not nvim folder in config exists
-if [[! -e $HOME/.config/nvim/]]; then
-    mkdir $HOME/.config/nvim/
+if [[! -e $SUDO_HOME/.config/nvim/]]; then
+    mkdir $SUDO_HOME/.config/nvim/
 fi
 
-touch $HOME/.config/nvim/init.lua
+touch $SUDO_HOME/.config/nvim/init.lua
 #insert settings into neovim startup e.g. syntax hightlighting and line numbering
-cat >$HOME/.config/nvim/init.lua <<EOF
+cat >$SUDO_HOME/.config/nvim/init.lua <<EOF
 vim.o.number=true
 vim.o.smartindent=true
 vim.cmd('syntax enable')
