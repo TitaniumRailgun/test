@@ -1,4 +1,4 @@
-#! /bin/sh
+#! /bin/bash
 #Installing and Setting up Neovim termux, their configs, and Yazi
 
 #source /etc/os-release to get distribution
@@ -56,16 +56,14 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Make sure to setup $(mapleader) and $(maplocalleader) before
--- loading lazy.nvim so that mappings are correct.
--- This is also a good place to setup other settings (vim.opt)
 vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
+vim.g.maplocalleader = "\\\\"
 
 -- Setup lazy.nvim
 require("lazy").setup({
   spec = {
-        {'nvim-mini/mini.nvim', version=false}
+        {'nvim-mini/mini.nvim', version=false},
+        {'nvim-mini/mini.files', version='*'},
   },
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
@@ -73,11 +71,14 @@ require("lazy").setup({
   -- automatically check for plugin updates
   checker = { enabled = true },
 })
+vim.api.nvim_create_user_command('Files', function() vim.cmd('lua MiniFiles.open()') end, {})
 EOF
+#------ end of file -----------------------------
 
 su $SUDO_USER
 #start tmux session
 tmux new-session \; \
     rename-window "Logs"\; split-window -h\; \
     rename-window "Process"\; split-window -v \; \
-    rename-window "Responses"\; send-keys "journalctl -f"\;
+    rename-window "Responses"\;
+exit
